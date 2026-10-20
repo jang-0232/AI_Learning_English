@@ -1,1 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Comprehension Examination</title>
+  <style>
+    :root { color-scheme: light; --ink:#222; --muted:#555; --border:#bbb; --paper:#fff; --accent:#233d60; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eeeeec; color:var(--ink); font-family:"Times New Roman", Times, serif; font-size:18px; line-height:1.62; }
+    main { max-width:850px; padding:48px 58px 56px; margin:35px auto; background:var(--paper); box-shadow:0 2px 16px #00000012; }
+    header { text-align:center; border-bottom:2px solid var(--ink); padding-bottom:17px; margin-bottom:24px; }
+    h1 { font-size:27px; margin:0 0 8px; letter-spacing:.01em; }
+    .subtitle { margin:0; font-size:16px; }
+    .details { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:22px; font-size:16px; }
+    .instructions { margin:20px 0 24px; }
+    h2 { font-size:20px; margin:24px 0 10px; }
+    .passage { border:1px solid var(--border); padding:22px 26px; background:#fff; }
+    .passage h2 { margin:0 0 14px; text-align:center; font-size:21px; }
+    .passage p { margin:0 0 14px; text-align:justify; text-indent:1.5em; }
+    .passage p:last-child { margin-bottom:0; }
+    .question { padding:20px 0; border-bottom:1px solid #ddd; }
+    .question legend { font-weight:bold; padding:0; margin-bottom:12px; line-height:1.5; }
+    fieldset { border:0; padding:0; margin:0; min-width:0; }
+    .option { display:flex; align-items:flex-start; gap:11px; padding:7px 9px; cursor:pointer; border-radius:4px; }
+    .option:hover, .option:focus-within { background:#f2f5f9; }
+    input[type=radio] { margin-top:7px; accent-color:var(--accent); flex:none; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+    button { font:700 17px "Times New Roman",Times,serif; padding:11px 22px; border:1px solid var(--accent); border-radius:4px; cursor:pointer; }
+    #submit { background:var(--accent); color:#fff; }
+    #reset { background:#fff; color:var(--accent); }
+    button:hover { filter:brightness(.93); }
+    #results { margin-top:26px; padding:18px 22px; border:1px solid var(--accent); background:#f7f9fc; }
+    #results[hidden] { display:none; }
+    #results h2 { margin:0 0 8px; }
+    #feedback { margin-bottom:0; padding-left:23px; }
+    #feedback li { margin:9px 0; }
+    .correct { color:#126334; } .incorrect { color:#9a2424; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    footer { margin-top:30px; text-align:center; color:var(--muted); font-size:14px; }
+    @media(max-width:650px) { main { margin:0; padding:25px 20px 40px; } body { font-size:17px; } h1 { font-size:23px; } .passage { padding:15px; } }
+    @media print { body { background:white; font-size:12pt; } main { max-width:none; margin:0; padding:0; box-shadow:none; } .actions, #results, footer { display:none !important; } .question { break-inside:avoid; } .passage { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Reading Comprehension Examination</h1>
+    <p class="subtitle">Upper Secondary / Early University Level &nbsp;·&nbsp; 5 Questions &nbsp;·&nbsp; 20 Points</p>
+    <div class="details"><span>Name: _________________________</span><span>Date: __________________</span></div>
+  </header>
 
+  <p class="instructions"><strong>Instructions:</strong> Read the following passage carefully. Then choose the <strong>one best answer</strong> for each question. Each question is worth 4 points. Suggested time: 15–20 minutes.</p>
+
+  <article class="passage" aria-labelledby="passage-heading">
+    <h2 id="passage-heading">The Paradox of Convenience</h2>
+    <p>In the early twentieth century, many observers predicted that technological progress would dramatically reduce the amount of time people spent working. As machines took over repetitive tasks, they reasoned, individuals would gain more hours for rest, creativity, and community life. A century later, technology has undeniably made countless activities faster. Yet the feeling of having too little time remains remarkably common.</p>
+    <p>Part of the explanation lies in how convenience changes expectations. When sending a letter required several days, a delayed reply was ordinary. Now that messages can arrive instantly, even a few hours of silence may seem discourteous. The time saved by faster communication is therefore accompanied by a new pressure to communicate more frequently. What begins as a tool for reducing effort can gradually become a standard by which people judge one another's responsiveness.</p>
+    <p>This pattern extends beyond communication. Navigation applications make unfamiliar journeys easier, but they may also encourage people to schedule more activities in a single day. Online shopping eliminates travel to stores, yet its endless selection can turn a simple purchase into a prolonged comparison of options. These technologies offer genuine benefits; the difficulty is that saved time is not automatically converted into leisure. Often, it is filled with additional obligations or decisions.</p>
+    <p>However, it would be misleading to conclude that technology itself is responsible for modern busyness. Economic pressures, workplace cultures, and personal ambitions also shape how people use their time. A device that enables rapid communication does not require an employer to expect replies late at night. Similarly, the ability to work from anywhere can provide flexibility, but only when individuals have meaningful control over their schedules.</p>
+    <p>The central question, then, is not simply how much time technology saves, but who determines what happens to that time. If increased efficiency merely raises expectations, convenience may leave people feeling more hurried than before. If saved time can be protected for rest, relationships, or reflection, technological progress may fulfill its earlier promise. The difference depends less on the speed of our tools than on the choices and institutions that govern their use.</p>
+  </article>
+
+  <h2>Questions</h2>
+  <form id="quiz" novalidate>
+    <div id="question-list"></div>
+    <div class="actions"><button id="submit" type="submit">Submit Answers</button><button id="reset" type="button">Try Again</button></div>
+  </form>
+  <section id="results" aria-live="polite" aria-labelledby="result-heading" hidden>
+    <h2 id="result-heading">Your Results</h2>
+    <p id="score"></p>
+    <ol id="feedback"></ol>
+  </section>
+  <footer>Read carefully · Think critically · Choose the best-supported answer</footer>
+</main>
+<script>
+  "use strict";
+  const questions = [
+    {
+      prompt: "Which statement best expresses the main idea of the passage?",
+      options: [
+        "Technological progress has failed to save people any meaningful time.",
+        "The value of time-saving technology depends on how society uses the time it frees.",
+        "Modern communication tools are the primary cause of economic inequality.",
+        "People in the past generally enjoyed more leisure than people do today."
+      ], answer: 1,
+      explanation: "The author argues that efficiency alone does not guarantee leisure; choices and institutions determine what happens to the time saved."
+    },
+    {
+      prompt: "Why does the author compare letters with instant messages in paragraph 2?",
+      options: [
+        "To demonstrate that written communication has become less accurate",
+        "To suggest that people no longer value thoughtful conversations",
+        "To illustrate how faster technology can create stricter social expectations",
+        "To argue that traditional postal services should be restored"
+      ], answer: 2,
+      explanation: "The example shows how faster delivery changes what others consider a reasonable response time."
+    },
+    {
+      prompt: "As used in paragraph 4, the phrase 'meaningful control' most nearly refers to the ability to:",
+      options: [
+        "decide when and how one's working time is organized",
+        "complete all professional tasks without digital devices",
+        "avoid the economic consequences of taking time off",
+        "increase one's productivity through closer supervision"
+      ], answer: 0,
+      explanation: "The paragraph contrasts flexibility with externally imposed expectations, emphasizing personal influence over scheduling."
+    },
+    {
+      prompt: "Which situation would most strongly support the author's argument?",
+      options: [
+        "An online store offers a wider selection of products than a local shop.",
+        "A messaging service improves the speed at which files are delivered.",
+        "A commuter uses navigation software to find a shorter route home.",
+        "A company adopts faster software but increases employees' workloads to fill the time saved."
+      ], answer: 3,
+      explanation: "This situation directly illustrates the author's claim that efficiency can create more obligations instead of more leisure."
+    },
+    {
+      prompt: "Which assumption is most important to the author's conclusion?",
+      options: [
+        "Individuals will eventually reject all technologies that demand attention.",
+        "Social rules and workplace practices can influence whether efficiency produces leisure.",
+        "Every improvement in productivity necessarily reduces the number of jobs.",
+        "People are naturally happier when all their activities are carefully scheduled."
+      ], answer: 1,
+      explanation: "The conclusion depends on the idea that human decisions and institutions can shape how saved time is used."
+    }
+  ];
+
+  const list = document.getElementById("question-list");
+  const letters = ["A", "B", "C", "D"];
+  questions.forEach((q, i) => {
+    const section = document.createElement("section");
+    section.className = "question";
+    const fieldset = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = `${i + 1}. ${q.prompt}`;
+    fieldset.appendChild(legend);
+    q.options.forEach((option, j) => {
+      const label = document.createElement("label");
+      label.className = "option";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `q${i}`;
+      input.value = String(j);
+      const span = document.createElement("span");
+      span.textContent = `${letters[j]}. ${option}`;
+      label.append(input, span);
+      fieldset.appendChild(label);
+    });
+    section.appendChild(fieldset);
+    list.appendChild(section);
+  });
+
+  document.getElementById("quiz").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const selections = questions.map((_, i) => document.querySelector(`input[name="q${i}"]:checked`));
+    if (selections.some(x => !x)) {
+      alert("Please answer all five questions before submitting.");
+      const missing = selections.findIndex(x => !x);
+      document.querySelector(`input[name="q${missing}"]`).focus();
+      return;
+    }
+    let correct = 0;
+    const feedback = document.getElementById("feedback");
+    feedback.replaceChildren();
+    selections.forEach((selected, i) => {
+      const q = questions[i];
+      const isCorrect = Number(selected.value) === q.answer;
+      if (isCorrect) correct++;
+      const item = document.createElement("li");
+      item.className = isCorrect ? "correct" : "incorrect";
+      item.textContent = `Question ${i + 1}: ${isCorrect ? "Correct" : `Incorrect (correct answer: ${letters[q.answer]})`}. ${q.explanation}`;
+      feedback.appendChild(item);
+    });
+    document.getElementById("score").textContent = `Score: ${correct * 4} / 20 points (${correct} of 5 correct; ${correct * 20}%).`;
+    const results = document.getElementById("results");
+    results.hidden = false;
+    results.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    document.getElementById("quiz").reset();
+    document.getElementById("results").hidden = true;
+    window.scrollTo({ top:0, behavior:"smooth" });
+  });
+</script>
+</body>
+</html>
